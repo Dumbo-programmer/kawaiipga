@@ -1,0 +1,6 @@
+{
+  "name": "FPGA Hardware Reconfiguration",
+  "description": "An interactive engineering explorable demonstrating how an FPGA rewires its silicon logic, routing, LUTs, and bitstreams in hardware. Made by Tawhid B. · Entry for HackClub Explorables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

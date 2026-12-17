@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'M PLUS Rounded 1c', 'Nunito', system-ui, sans-serif;
+    --font-sans: 'Nunito', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --lab-cream: #FFF8ED;
+    --lab-lavender: #DCD5F4;
+    --lab-blue: #CDE7F5;
+    --lab-pink: #F5D5DF;
+    --lab-mint: #CDEBDD;
+    --lab-navy: #26334A;
+    --lab-yellow: #FFE5A3;
+    --lab-green: #62B58B;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--lab-cream);
+    color: var(--lab-navy);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft pastel drafting blueprint backdrop for the electronics laboratory */
+.anime-lab-grid {
+  background-color: #FFF8ED;
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(220, 213, 244, 0.42) 0%, transparent 42%),
+    radial-gradient(circle at 84% 22%, rgba(205, 231, 245, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 75% 85%, rgba(245, 213, 223, 0.32) 0%, transparent 40%),
+    linear-gradient(to right, rgba(38, 51, 74, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 51, 74, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float {
+    animation: none !important;
+  }
+
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduced-motion .animate-gentle-float {
+  animation: none !important;
+}
+
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

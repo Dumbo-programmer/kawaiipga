@@ -23,6 +23,7 @@ import {
   interactStepReconfig,
   interactToggleFlipFlopD,
   interactToggleLutBit,
+  jumpToBeatScene,
   jumpToChapterScene,
   pauseByUser,
   pauseFromManualScroll,
@@ -50,6 +51,7 @@ interface ExperienceContextValue {
   replayScene: () => void;
   continueAutomatically: () => void;
   jumpToChapter: (chapter: ChapterId) => void;
+  jumpToScene: (chapter: ChapterId, beatIndex: number) => void;
   notifyManualScroll: () => void;
   restartJourney: () => void;
   toggleFullscreen: () => void;
@@ -255,6 +257,16 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     [clearReconfigTimers],
   );
 
+  const jumpToScene = useCallback(
+    (chapter: ChapterId, beatIndex: number) => {
+      clearReconfigTimers();
+      audioRef.current?.playSfx('chapter_transition');
+      lastBeatKeyRef.current = '';
+      setState((prev) => jumpToBeatScene(prev, chapter, beatIndex, false));
+    },
+    [clearReconfigTimers],
+  );
+
   const notifyManualScroll = useCallback(() => {
     setState((prev) => pauseFromManualScroll(prev));
   }, []);
@@ -378,6 +390,8 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!state.hasEnteredLab) return;
+      // The search dialog is modal: don't let lab shortcuts fire behind it.
+      if (document.querySelector('[data-search-dialog-open="true"]')) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
@@ -418,6 +432,7 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       replayScene,
       continueAutomatically,
       jumpToChapter,
+      jumpToScene,
       notifyManualScroll,
       restartJourney,
       toggleFullscreen,
@@ -450,6 +465,7 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       replayScene,
       continueAutomatically,
       jumpToChapter,
+      jumpToScene,
       notifyManualScroll,
       restartJourney,
       toggleFullscreen,

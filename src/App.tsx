@@ -1,6 +1,9 @@
 import React, { useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { ExperienceProvider, useExperience } from './context/ExperienceContext';
+import { SearchProvider } from './context/SearchContext';
+import { SearchDialog } from './components/SearchDialog';
+import { useShareableUrl } from './search/useShareableUrl';
 import { AnimeLabBackdrop } from './components/anime/AnimeLabBackdrop';
 import { AnimeLabAssistant } from './components/anime/AnimeLabAssistant';
 import { CinematicTransition } from './components/anime/CinematicTransition';
@@ -12,6 +15,7 @@ import { SceneManager } from './components/anime/SceneManager';
 
 const LabTheaterShell: React.FC = () => {
   const { state, activeBeat, startExploration } = useExperience();
+  useShareableUrl();
 
   // Support ?autostart=1 for automated inspection journeys
   useEffect(() => {
@@ -37,6 +41,7 @@ const LabTheaterShell: React.FC = () => {
         <IntroScreen />
       ) : (
         <div className="relative z-10 flex min-h-screen flex-col lg:h-screen lg:overflow-hidden">
+          <h1 className="sr-only">How an FPGA Rewires Itself in Hardware — Interactive Laboratory</h1>
           <ProgressIndicator />
 
           <main className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 gap-4 p-3 sm:p-4 lg:min-h-0 lg:grid-cols-12 lg:gap-5 lg:p-5">
@@ -73,6 +78,8 @@ const LabTheaterShell: React.FC = () => {
           </main>
         </div>
       )}
+
+      <SearchDialog />
     </div>
   );
 };
@@ -81,7 +88,9 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ExperienceProvider>
-        <LabTheaterShell />
+        <SearchProvider>
+          <LabTheaterShell />
+        </SearchProvider>
       </ExperienceProvider>
     </MotionConfig>
   );

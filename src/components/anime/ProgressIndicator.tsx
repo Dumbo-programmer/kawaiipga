@@ -6,12 +6,14 @@ import {
   Pause,
   Play,
   RotateCcw,
+  Search,
   SkipForward,
   Sparkles,
   Volume2,
   VolumeX,
 } from 'lucide-react';
 import { useExperience } from '../../context/ExperienceContext';
+import { useSearch } from '../../context/SearchContext';
 import { CHAPTERS } from '../../fpga/experienceController';
 
 export const ProgressIndicator: React.FC = () => {
@@ -31,6 +33,7 @@ export const ProgressIndicator: React.FC = () => {
     toggleReducedMotion,
     restartJourney,
   } = useExperience();
+  const { openSearch } = useSearch();
 
   const [chaptersOpen, setChaptersOpen] = useState(false);
   const [audioOpen, setAudioOpen] = useState(false);
@@ -106,6 +109,17 @@ export const ProgressIndicator: React.FC = () => {
 
         {/* Zone 2: Playback & Accessibility Controls */}
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => openSearch()}
+            aria-label="Search chapters and scenes"
+            title="Search chapters and scenes (Ctrl+K / ⌘K)"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#26334A]/15 bg-[#DCD5F4]/50 px-2.5 py-1.5 text-xs font-bold text-[#26334A] hover:bg-[#DCD5F4]/80 whitespace-nowrap shrink-0"
+          >
+            <Search className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden md:inline">Search</span>
+          </button>
+
           <button
             type="button"
             onClick={togglePlayPause}

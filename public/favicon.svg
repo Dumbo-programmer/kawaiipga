@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FPGA chip">
+  <rect width="64" height="64" rx="14" fill="#26334A" />
+  <g fill="#FFE5A3">
+    <rect x="12" y="8" width="6" height="10" rx="2" />
+    <rect x="29" y="8" width="6" height="10" rx="2" />
+    <rect x="46" y="8" width="6" height="10" rx="2" />
+    <rect x="12" y="46" width="6" height="10" rx="2" />
+    <rect x="29" y="46" width="6" height="10" rx="2" />
+    <rect x="46" y="46" width="6" height="10" rx="2" />
+  </g>
+  <rect x="7" y="18" width="50" height="28" rx="6" fill="#DCD5F4" stroke="#26334A" stroke-width="2" />
+  <g fill="#62B58B" stroke="#26334A" stroke-width="1.5">
+    <rect x="14" y="25" width="10" height="14" rx="2" />
+    <rect x="27" y="25" width="10" height="14" rx="2" />
+    <rect x="40" y="25" width="10" height="14" rx="2" />
+  </g>
+  <path d="M24 32h3M37 32h3" stroke="#FFE5A3" stroke-width="2" />
+</svg>

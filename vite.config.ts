@@ -1,14 +1,21 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import {config as loadEnvFile} from 'dotenv';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {createSeoPlugin, resolveSiteUrl} from './vite/seoPlugin.ts';
 
 export default defineConfig(() => {
+  // APP_URL drives canonical URLs, OpenGraph URLs, robots.txt, and sitemap.xml.
+  loadEnvFile();
+  const siteUrl = resolveSiteUrl(process.env.APP_URL);
+
   return {
     plugins: [
       react(),
       tailwindcss(),
+      createSeoPlugin(siteUrl),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." still resolve in production builds.
       {

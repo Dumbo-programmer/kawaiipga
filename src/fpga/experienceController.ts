@@ -586,18 +586,28 @@ export function advanceToNextBeatOrChapter(state: ExperienceState): ExperienceSt
   };
 }
 
+export function jumpToBeatScene(
+  state: ExperienceState,
+  chapterId: ChapterId,
+  beatIndex: number,
+  resumePlayback = false,
+): ExperienceState {
+  const next = transitionToLocation(state, chapterId, beatIndex);
+  return {
+    ...next,
+    isPlaying: resumePlayback,
+    // Landing from search/deep links pauses on the scene so it can be read.
+    isPausedByUser: !resumePlayback,
+    isPausedByManualScroll: false,
+  };
+}
+
 export function jumpToChapterScene(
   state: ExperienceState,
   chapterId: ChapterId,
   resumePlayback = true,
 ): ExperienceState {
-  const next = transitionToLocation(state, chapterId, 0);
-  return {
-    ...next,
-    isPlaying: resumePlayback,
-    isPausedByUser: !resumePlayback,
-    isPausedByManualScroll: false,
-  };
+  return jumpToBeatScene(state, chapterId, 0, resumePlayback);
 }
 
 export function replayCurrentScene(state: ExperienceState): ExperienceState {

@@ -3,27 +3,268 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>How an FPGA Rewires Itself in Hardware</title>
+    <title>How an FPGA Rewires Itself in Hardware — Interactive Explorable</title>
     <meta
       name="description"
-      content="An interactive electronics laboratory exploring how a reprogrammable FPGA chip transforms its circuits in hardware. Made by Tawhid B. · Entry for HackClub Explorables."
+      content="An interactive electronics laboratory that opens an FPGA chip, traces signals through logic blocks and routing, and rewires AND hardware into XOR on the same silicon. Made by Tawhid B. · Entry for HackClub Explorables."
     />
+    <meta name="author" content="Tawhid B." />
+    <meta
+      name="keywords"
+      content="FPGA, reconfigurable computing, field programmable gate array, interactive tutorial, digital logic, look-up table, LUT, flip-flop, bitstream, Verilog, switch matrix, CLB, HackClub Explorables"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#FFF8ED" />
+
+    <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="alternate" hreflang="en" href="__SITE_URL__/" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_URL__/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:site_name" content="FPGA Hardware Reconfiguration" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="How an FPGA Rewires Itself in Hardware" />
     <meta
       property="og:description"
-      content="An interactive electronics laboratory exploring how a reprogrammable FPGA chip transforms its circuits in hardware. Made by Tawhid B. · Entry for HackClub Explorables."
+      content="Open a programmable chip, trace live signals, and rewire its circuits in hardware — an interactive engineering explorable."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:secure_url" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A reprogrammable FPGA chip with its silicon logic grid exposed and routing paths lit up"
+    />
+
+    <!-- Twitter / X cards -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How an FPGA Rewires Itself in Hardware" />
+    <meta
+      name="twitter:description"
+      content="Open a programmable chip, trace live signals, and rewire its circuits in hardware — an interactive engineering explorable."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="A reprogrammable FPGA chip with its silicon logic grid exposed and routing paths lit up"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "url": "__SITE_URL__/",
+            "name": "FPGA Hardware Reconfiguration",
+            "description": "An interactive engineering explorable demonstrating how an FPGA rewires its silicon logic, routing, LUTs, and bitstreams in hardware.",
+            "inLanguage": "en",
+            "author": { "@type": "Person", "name": "Tawhid B." },
+            "publisher": { "@type": "Person", "name": "Tawhid B." },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "__SITE_URL__/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "LearningResource",
+            "@id": "__SITE_URL__/#explorable",
+            "url": "__SITE_URL__/",
+            "name": "How an FPGA Rewires Itself in Hardware",
+            "description": "A guided, hands-on laboratory covering FPGA architecture, digital logic, look-up tables, flip-flops, programmable routing, bitstreams, Verilog synthesis, and live reconfiguration.",
+            "image": "__SITE_URL__/og-image.png",
+            "inLanguage": "en",
+            "learningResourceType": "Interactive tutorial",
+            "educationalLevel": "Introductory",
+            "isAccessibleForFree": true,
+            "author": { "@type": "Person", "name": "Tawhid B." },
+            "publisher": { "@type": "Person", "name": "Tawhid B." },
+            "isPartOf": { "@id": "__SITE_URL__/#website" },
+            "about": [
+              { "@type": "Thing", "name": "Field-programmable gate array" },
+              { "@type": "Thing", "name": "Reconfigurable computing" },
+              { "@type": "Thing", "name": "Digital logic" },
+              { "@type": "Thing", "name": "Hardware description language" }
+            ],
+            "hasPart": [
+              { "@type": "LearningResource", "name": "Meet the Chip" },
+              { "@type": "LearningResource", "name": "Inside the FPGA" },
+              { "@type": "LearningResource", "name": "Logic Gates" },
+              { "@type": "LearningResource", "name": "The Look-Up Table" },
+              { "@type": "LearningResource", "name": "Flip-Flops and Clock Memory" },
+              { "@type": "LearningResource", "name": "Programmable Routing" },
+              { "@type": "LearningResource", "name": "Rewiring AND into XOR Live" },
+              { "@type": "LearningResource", "name": "Where Configuration Comes From" },
+              { "@type": "LearningResource", "name": "The Complete Picture" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "__SITE_URL__/#faq",
+            "isPartOf": { "@id": "__SITE_URL__/#website" },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is an FPGA?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "An FPGA (field-programmable gate array) is a chip containing a grid of configurable logic blocks and programmable routing. Instead of one fixed circuit, it can implement many different digital circuits after it is manufactured."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can an FPGA change its hardware circuits?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Configuration bits stored in memory cells set the function of each look-up table and close switches in the routing matrix. Loading a new bitstream rewrites those bits, so the same silicon physically implements a different circuit without any manufacturing changes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is a look-up table (LUT)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A look-up table is a small memory that stores the output for every combination of its inputs. In an FPGA it replaces a fixed logic gate: changing its stored bits changes whether it behaves like AND, XOR, or another Boolean function."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is a bitstream?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A bitstream is the binary configuration file generated by FPGA tools. It carries the LUT values and routing switch settings that tell the chip which circuit to build."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can FPGA circuits be described in Verilog?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Verilog is a hardware description language. Synthesis tools translate code such as 'assign y = a ^ b;' into LUT contents and routing switches, then generate the bitstream the FPGA loads."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is an FPGA different from a processor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A processor runs software instructions one after another on fixed hardware. An FPGA configures its hardware itself, so many operations can happen in parallel as dedicated circuits tailored to the task."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <style>
+      .static-fallback {
+        max-width: 54rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+        font-family: system-ui, sans-serif;
+        line-height: 1.65;
+      }
+      .static-fallback h1 { font-size: 2rem; line-height: 1.15; }
+      .static-fallback h2 { font-size: 1.2rem; margin-top: 2rem; }
+      .static-fallback p { margin-top: 0.6rem; }
+    </style>
   </head>
   <body class="bg-[#FFF8ED] text-[#26334A] antialiased selection:bg-[#62B58B]/25 selection:text-[#26334A]">
     <div id="root"></div>
+    <noscript>
+      <article class="static-fallback">
+        <h1>How an FPGA Rewires Itself in Hardware</h1>
+        <p>
+          An interactive electronics laboratory by Tawhid B., entered for HackClub Explorables. It opens a
+          field-programmable gate array, traces signals through its silicon, and lets you rewire its circuits
+          yourself. The interactive experience needs JavaScript, but the full topic guide is below.
+        </p>
+
+        <h2>1. Meet the Chip</h2>
+        <p>
+          Unlike a standard processor or a fixed-function chip, an FPGA does not arrive with one permanent
+          circuit. Its logic and wiring are decided by configuration bits, which means the same physical chip
+          can become an AND gate, an XOR gate, or a much larger digital system on demand.
+        </p>
+
+        <h2>2. Inside the FPGA</h2>
+        <p>
+          Removing the package reveals a repeating grid of configurable logic blocks, each containing a
+          look-up table and a flip-flop. Programmable routing tracks and switch matrices connect the blocks,
+          while input/output pads on the perimeter carry signals onto and off the die.
+        </p>
+
+        <h2>3. Digital Logic</h2>
+        <p>
+          Digital circuits work with binary 0 and 1 signals. An AND gate outputs 1 only when both inputs are 1.
+          By sending inputs into a logic block and watching the output, you can see Boolean logic happen
+          physically inside the chip.
+        </p>
+
+        <h2>4. The Look-Up Table (LUT)</h2>
+        <p>
+          A look-up table is a tiny memory storing the answer for every input combination. The two-input LUT in
+          this lab holds four bits: [0, 0, 0, 1] implements AND, while [0, 1, 1, 0] implements XOR. Change one
+          stored bit and the hardware function changes with it.
+        </p>
+
+        <h2>5. Flip-Flops and Clock Memory</h2>
+        <p>
+          Combinational logic responds immediately to its inputs. A D flip-flop instead captures its input only
+          on a rising clock edge and holds that value as state, which is how an FPGA builds registers, counters,
+          and sequential circuits.
+        </p>
+
+        <h2>6. Programmable Routing</h2>
+        <p>
+          Logic blocks are useless in isolation. Electronic switches in the routing matrix close to create
+          paths across fixed metal tracks, letting a signal from one block travel to another and eventually to
+          an output pin.
+        </p>
+
+        <h2>7. Same Chip, Different Circuit</h2>
+        <p>
+          Reconfiguration rewrites the LUT memory and routing switches: the AND circuit becomes XOR without
+          replacing any silicon. A configuration bitstream carries those new values into the chip's
+          configuration registers, one stage at a time.
+        </p>
+
+        <h2>8. Where Configuration Comes From</h2>
+        <p>
+          Engineers describe hardware in a hardware description language such as Verilog. Synthesis tools turn
+          code like <code>assign y = a ^ b;</code> into LUT bits and routing switches, then produce the
+          bitstream that programs the FPGA.
+        </p>
+
+        <h2>9. The Complete Picture</h2>
+        <p>
+          I/O pads, look-up tables, flip-flops, and programmable routing work together as one reconfigurable
+          architecture. That combination is why FPGAs are used for prototyping, signal processing, aerospace,
+          data centers, and hardware acceleration.
+        </p>
+      </article>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

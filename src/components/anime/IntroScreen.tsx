@@ -1,10 +1,12 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import { useExperience } from '../../context/ExperienceContext';
+import { useSearch } from '../../context/SearchContext';
 import { AnimeLabAssistant } from './AnimeLabAssistant';
 
 export const IntroScreen: React.FC = () => {
   const { startExploration, state } = useExperience();
+  const { openSearch } = useSearch();
 
   return (
     <main
@@ -31,6 +33,18 @@ export const IntroScreen: React.FC = () => {
             >
               <span>LET&apos;S EXPLORE!</span>
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => openSearch()}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border-2 border-[#26334A]/25 bg-[#FFFDF9] px-5 py-2 font-display text-sm font-bold text-[#26334A] transition-colors hover:bg-[#DCD5F4]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#26334A]"
+            >
+              <Search className="h-4 w-4" aria-hidden="true" />
+              Search topics
+              <kbd className="ml-1 rounded-md border border-[#26334A]/20 bg-[#FFF8ED] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#26334A]/60">
+                ⌘K
+              </kbd>
             </button>
 
             <p className="mt-1 text-sm font-semibold text-[#26334A]/80">
